@@ -63,7 +63,20 @@ Sensor Simulation → Ingestion → Fusion → Tracking → Threat Analysis → 
 
 API docs: http://localhost:8000/docs
 
-## Demo Controls
+## Deploy on Vercel
+
+This repo is configured for **Vercel Services** (frontend + backend in one project).
+
+1. Import [PhilipHim/Aevon](https://github.com/PhilipHim/Aevon) on [vercel.com/new](https://vercel.com/new)
+2. Leave **Root Directory** empty (repository root — `vercel.json` is at the top level)
+3. Vercel auto-detects:
+   - **frontend** — Vite (`frontend/`)
+   - **backend** — FastAPI (`backend/`, entrypoint `main:app`)
+4. Deploy
+
+API routes are proxied via `/api/*` to the FastAPI service. The dashboard calls `/api/v1/...` on the same domain.
+
+Local development still uses `./start.sh` (separate ports with Vite proxy).
 
 - **Reset Demo** (header button) — restarts simulation and clears fusion state
 - **Click tracks** on map or list — view fused object details
