@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  /* Backgrounds */
+  --color-aevon-bg: #080b0f;
+  --color-aevon-bg-secondary: #11161c;
+  --color-aevon-surface: #171d24;
+  --color-aevon-border: #232b36;
+
+  /* Brand */
+  --color-aevon-brand: #c8ff00;
+  --color-aevon-cyan: #00d9ff;
+
+  /* Text */
+  --color-aevon-text: #f5f7fa;
+  --color-aevon-muted: #94a3b8;
+
+  /* Threat levels */
+  --color-aevon-critical: #ff3344;
+  --color-aevon-high: #ff8a00;
+  --color-aevon-medium: #ffd600;
+  --color-aevon-low: #22c55e;
+
+  /* Legacy aliases → brand tokens */
+  --color-aevon-panel: #171d24;
+  --color-aevon-accent: #c8ff00;
+  --color-aevon-warning: #ffd600;
+  --color-aevon-danger: #ff3344;
+}
+
+body {
+  @apply bg-aevon-bg text-aevon-text antialiased;
+  font-family: "Inter", "SF Pro Display", system-ui, -apple-system, sans-serif;
+}
+
+/* Subtle brand glow for active elements */
+.aevon-glow-brand {
+  box-shadow: 0 0 12px rgba(200, 255, 0, 0.15);
+}
+
+.aevon-glow-cyan {
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.12);
+}
+
+.aevon-panel {
+  @apply rounded-xl border border-aevon-border bg-aevon-surface;
+}
+
+.aevon-panel-active {
+  @apply rounded-xl border border-aevon-brand/40 bg-aevon-brand/5;
+  box-shadow: 0 0 16px rgba(200, 255, 0, 0.08);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-aevon-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-aevon-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2d3748;
+}
